@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Atividade 5 Mentoria - avaliação de limitações pessoais com testes, perguntas abertas, tabela e gráfico de resultados." />
+  <title>Atividade 5 Mentoria | Qual é a sua limitação pessoal?</title>
+
+  <!--
+    Arquivo: index.html
+    Função: estrutura principal da aplicação.
+    Observação: o estilo está em style.css e a lógica em script.js.
+  -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho principal -->
+    <header class="hero">
+      <h1>Atividade 5 Mentoria</h1>
+      <p><strong>Qual é a sua limitação pessoal?</strong></p>
+      <p>
+        Nesta atividade, o candidato responde aos 10 testes de autoavaliação,
+        preenche perguntas abertas sobre seu Plano de TrAção e, ao final,
+        visualiza uma tabela com os resultados e um gráfico comparativo.
+      </p>
+    </header>
+
+    <!-- Área superior com orientações e resumo rápido -->
+    <section class="top-grid" aria-label="Resumo da atividade">
+      <article class="card">
+        <h2>Orientações</h2>
+        <ul class="intro-list">
+          <li>Leia cada afirmação e marque apenas aquelas com as quais você se identifica.</li>
+          <li>Cada item marcado vale <strong>1 ponto</strong>.</li>
+          <li>Ao final, clique em <strong>Calcular resultados</strong> para gerar sua tabela e gráfico.</li>
+          <li>Depois, preencha o <strong>Plano de TrAção</strong> com respostas abertas.</li>
+          <li>Use os botões de limpeza e impressão se desejar salvar ou revisar o material.</li>
+        </ul>
+      </article>
+
+      <aside class="card sticky-score" aria-label="Resumo rápido das pontuações">
+        <h3>Resumo rápido</h3>
+        <p class="instruction">A pontuação aparece automaticamente conforme as respostas são marcadas.</p>
+        <div id="miniScores" class="score-mini"></div>
+      </aside>
+    </section>
+
+    <!-- Mapa com a descrição resumida das 10 limitações -->
+    <section class="card section-spacing" aria-label="Mapa das principais limitações">
+      <h2>Mapa das 10 principais limitações</h2>
+      <div class="map-list">
+        <div class="map-item"><strong>À Prova de Balas</strong>: dificuldade em admitir erros, rigidez e tendência a defender suas opiniões.</div>
+        <div class="map-item"><strong>Ostra</strong>: baixa autoconfiança, sensibilidade a críticas e necessidade de validação.</div>
+        <div class="map-item"><strong>Docinho de Coco</strong>: dificuldade em dizer não e tendência a se sobrecarregar para ajudar os outros.</div>
+        <div class="map-item"><strong>Crítico</strong>: exigência elevada, ceticismo e foco constante em falhas.</div>
+        <div class="map-item"><strong>Iceberg</strong>: dificuldade em expressar afeto, emoção e proximidade relacional.</div>
+        <div class="map-item"><strong>Catatônico</strong>: baixa iniciativa, procrastinação e necessidade de pressão externa.</div>
+        <div class="map-item"><strong>Rolo Compressor</strong>: controle, interrupções e opiniões categóricas.</div>
+        <div class="map-item"><strong>Tartaruga</strong>: resistência a mudanças, apego à rotina e ao previsível.</div>
+        <div class="map-item"><strong>Vulcão</strong>: intensidade emocional, explosões e conflitos frequentes.</div>
+        <div class="map-item"><strong>Rápido no Gatilho</strong>: impulsividade, tédio fácil e dificuldade em concluir processos.</div>
+      </div>
+    </section>
+
+    <!-- Barra de ações -->
+    <section class="toolbar" aria-label="Ações da página">
+      <button id="btnCalcular" class="btn-primary" type="button">Calcular resultados</button>
+      <button id="btnResultados" class="btn-secondary" type="button">Ir para resultados</button>
+      <button id="btnLimpar" class="btn-warning" type="button">Limpar respostas</button>
+      <button id="btnImprimir" class="btn-success" type="button">Imprimir / Salvar em PDF</button>
+    </section>
+
+    <!-- Formulário principal -->
+    <main>
+      <form id="avaliacaoForm">
+        <!-- Os 10 testes serão renderizados via JavaScript -->
+        <div id="testsContainer"></div>
+
+        <!-- Perguntas abertas / plano de ação -->
+        <section class="card" id="planoTracao">
+          <h2>Plano de TrAção</h2>
+          <p class="instruction">
+            Preencha os campos abertos abaixo com suas reflexões pessoais e plano de desenvolvimento.
+          </p>
+
+          <div class="open-grid">
+            <div>
+              <div class="field-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Digite seu nome" />
+              </div>
+              <div class="field-group">
+                <label for="objetivo">Objetivo</label>
+                <textarea id="objetivo" class="long" placeholder="Descreva o objetivo principal do seu Plano de TrAção"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-group">
+                <label for="comprometimento">Plano de comprometimento</label>
+                <textarea id="comprometimento" class="long" placeholder="Escreva como você pretende se comprometer com este plano"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="open-grid">
+            <div class="field-group">
+              <label for="pontosFortes">Pontos fortes (10 itens, separados por vírgula ou por linha)</label>
+              <textarea id="pontosFortes" class="long" placeholder="Ex.: Afável, altruísta, prestativo, sensível..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="principaisLimitacoes">Principais limitações (2 principais)</label>
+              <textarea id="principaisLimitacoes" placeholder="Ex.: Ostra e Docinho de Coco"></textarea>
+            </div>
+          </div>
+
+          <h3>Etapas de TrAção</h3>
+          <div class="steps-grid">
+            <div class="field-group">
+              <label for="etapa1">Etapa 1</label>
+              <textarea id="etapa1" placeholder="Escreva a primeira ação prática"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="etapa2">Etapa 2</label>
+              <textarea id="etapa2" placeholder="Escreva a segunda ação prática"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="etapa3">Etapa 3</label>
+              <textarea id="etapa3" placeholder="Escreva a terceira ação prática"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="etapa4">Etapa 4</label>
+              <textarea id="etapa4" placeholder="Escreva a quarta ação prática"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="etapa5">Etapa 5</label>
+              <textarea id="etapa5" placeholder="Escreva a quinta ação prática"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="etapa6">Etapa 6</label>
+              <textarea id="etapa6" placeholder="Escreva a sexta ação prática"></textarea>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <!-- Resultados -->
+      <section class="card section-spacing" id="resultados">
+        <h2>Resultados finais</h2>
+
+        <div class="results-layout">
+          <div>
+            <div id="summaryText" class="summary-box">
+              Clique em <strong>Calcular resultados</strong> para visualizar sua principal tendência e o comparativo completo.
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Teste</th>
+                  <th>Perfil</th>
+                  <th>Pontos</th>
+                  <th>Nível</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody">
+                <tr>
+                  <td colspan="4">Nenhum resultado calculado ainda.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="footer-note">
+              Escala sugerida: 0 a 3 = baixa tendência | 4 a 6 = atenção moderada |
+              7 a 10 = tendência mais provável.
+            </p>
+          </div>
+
+          <div class="chart-wrap">
+            <h3 class="chart-title">Gráfico comparativo</h3>
+            <canvas id="chart" width="560" height="520"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    <div class="noscript-warning">
+      Este projeto precisa de JavaScript habilitado para carregar os testes e calcular os resultados.
+    </div>
+  </noscript>
+
+  <!-- Script principal da aplicação -->
+  <script src="script.js"></script>
+</body>
+</html>
